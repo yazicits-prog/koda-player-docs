@@ -1,0 +1,13 @@
+#EXTM3U
+# Koda Player — Google Play inceleme ekibi için hukuka uygun DEMO listesi.
+# Bu dosyayı kendi web adresinizde (https) yayınlayın ve adresi Play Console > Uygulama erişimi alanına yazın.
+# Uygulamanın içine GÖMÜLMEZ; uygulama ile birlikte hiçbir kanal/liste gelmez.
+#
+# İçerikler Blender Foundation'a aittir, CC BY 3.0 lisanslıdır (atıf: "(c) copyright Blender Foundation | www.blender.org").
+# NOT: Dizinler Blender Foundation'ın resmî sayfalarında (peach.blender.org/download, durian.blender.org/download) bağlantılıdır;
+# dosya adlarını bu ortamdan açıp doğrulayamadık. Yayınlamadan önce her adresi tarayıcıda/VLC'de açın; çalışmayan satırı silin
+# veya kendi telif sorunu olmayan videonuzla değiştirin.
+#EXTINF:-1 tvg-id="demo.bbb" tvg-name="Big Buck Bunny" group-title="Demo (CC BY - Blender Foundation)",Big Buck Bunny (demo)
+https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
+#EXTINF:-1 tvg-id="demo.sintel" tvg-name="Sintel (fragman)" group-title="Demo (CC BY - Blender Foundation)",Sintel fragmanı (demo)
+https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4

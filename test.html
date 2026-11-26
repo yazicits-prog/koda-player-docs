@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koda Player — Test Rehberi / Tester Guide</title>
+<meta name="description" content="Koda Player 14 günlük kapalı test rehberi / 14-day closed test guide">
+<style>
+  :root { --bg:#ffffff; --fg:#14202e; --muted:#51606f; --line:#d8e0e8; --accent:#0a6cff; --card:#f4f7fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1522; --fg:#e6eef7; --muted:#9bb0c4; --line:#223349; --accent:#6db3ff; --card:#101e30; }
+  }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:24px 16px 64px; }
+  nav { display:flex; gap:12px; margin:0 0 24px; }
+  nav a { padding:6px 14px; border:1px solid var(--line); border-radius:999px; color:var(--accent); text-decoration:none; font-weight:600; }
+  h1 { font-size:1.8rem; margin:.2em 0 .1em; }
+  h2 { font-size:1.15rem; margin:1.8em 0 .4em; }
+  p, li { color:var(--fg); }
+  .meta { color:var(--muted); margin:0 0 1.4em; }
+  table { width:100%; border-collapse:collapse; margin:.6em 0 1em; font-size:.94rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:var(--card); }
+  hr { border:0; border-top:1px solid var(--line); margin:48px 0; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; }
+  a { color:var(--accent); }
+  .tablewrap { overflow-x:auto; }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Dil / Language"><a href="#tr">Türkçe</a><a href="#en">English</a><a href="gizlilik.html#tr">Gizlilik / Privacy</a></nav>
+
+<section id="tr" lang="tr">
+<h1>Koda Player — 14 Günlük Kapalı Test Rehberi</h1>
+<div class="box"><p><strong>Teşekkürler!</strong> Günde en fazla 5 dakikanızı ayırmanız yeterli. Atladığınız gün sorun değil; ama testin sayılması için uygulamayı kaldırmayın ve testten ayrılmayın.</p></div>
+
+<h2>1. Kurulum</h2>
+<ol>
+  <li>Size iletilen katılım bağlantısını Play'de kullandığınız Google hesabıyla açın ve “Test kullanıcısı ol”u onaylayın.</li>
+  <li>Aynı sayfadan uygulamayı Google Play üzerinden kurun (ilk gün birkaç saat gecikebilir).</li>
+  <li>Uygulamayı açın: önce kullanım bilgilendirmesi, ardından <strong>Test programı</strong> ekranı gelir (sonradan: Ayarlar › en üst kutu). bildirim izni isteğini onaylayın ve “Katılıyorum”a dokunun. Bildirimler uygulama ilk açıldığı andan itibaren kendiliğinden başlar; başka bir ayar gerekmez.</li>
+</ol>
+
+<h2>2. Her gün</h2>
+<ul>
+  <li>Her akşam yaklaşık 19:30'da “Koda Player testi: gün N / 14” bildirimi gelir; dokunursanız Test programı ekranı açılır.</li>
+  <li>Günün görevini yapın (kısa, 14 görev). Sorun yoksa bildirimdeki <strong>Sorunsuz</strong> düğmesine dokunmanız yeterli (tek dokunuş; günü tamamlandı sayar ve “görev sorunsuz tamamlandı” notunu gönderir). Sorun varsa <strong>Sorun var</strong>a dokunun.</li>
+  <li>Bir hata, öneri ya da beğeni için <strong>Geri bildirim</strong> formunu doldurup <strong>Gönder</strong>e dokunun: tür, puan (1–5), denediğiniz bölümler, mesaj. Hata bildirirken hangi ekranda ne yaparken olduğunu yazın.</li>
+</ul>
+
+<h2>3. Neler gönderilir?</h2>
+<p>Yalnızca siz “Gönder”e ya da bildirimdeki “Sorunsuz”a dokunduğunuzda: seçimleriniz, mesajınız, gün numarası, cihaz modeli, Android ve uygulama sürümü, dil, rastgele kurulum kimliği ve (isterseniz) adres ve şifre içermeyen oynatma raporu. Arka planda hiçbir şey gönderilmez. Ayrıntılar ve silme hakkı: <a href="gizlilik.html#tr">Gizlilik Politikası</a>, Bölüm 12. <strong>Kaynak adresinizi, kullanıcı adınızı veya şifrenizi mesaja yazmayın.</strong></p>
+
+<h2>4. Bildirimleri kapatmak / ayrılmak</h2>
+<p>Test programı ekranındaki “Akşam hatırlatması” anahtarı bildirimleri kapatır. Testten ayrılmak için Play'deki test sayfasından ayrılabilirsiniz; ancak 14 gün tamamlanmadan ayrılmak testin geçerli sayılmasını etkileyebilir.</p>
+
+<h2>5. 14 günlük görevler</h2>
+<div class="tablewrap"><table>
+<tr><th>Gün</th><th>Görev</th></tr>
+<tr><td>1</td><td>Uygulamayı açın, kullanım bilgilendirmesini okuyun ve bir kaynak ekleyin</td></tr>
+<tr><td>2</td><td>Kanallar: grupları gezin, arama yapın, bir kanalı favoriye ekleyin</td></tr>
+<tr><td>3</td><td>Oynatıcı: duraklatın, 10 sn sarın, ses ve altyazı seçin, ekrana sığdırın</td></tr>
+<tr><td>4</td><td>Yayın akışı: program listesine bakın, bir programa hatırlatıcı kurun</td></tr>
+<tr><td>5</td><td>Radyo: bir istasyon açın, sahneleri değiştirin</td></tr>
+<tr><td>6</td><td>Ayarlar: tema rengini ve yazı kalınlığını değiştirin</td></tr>
+<tr><td>7</td><td>Ayarlar: dili değiştirip geri alın; Ana Sayfa'da şehir yazın (hava ve namaz)</td></tr>
+<tr><td>8</td><td>Ekran Yansıtma ekranını açın (ikinci cihazınız varsa deneyin)</td></tr>
+<tr><td>9</td><td>TV'niz varsa kumandayla (yön tuşları, Tamam, Geri) gezin</td></tr>
+<tr><td>10</td><td>Son izlenenler ve Favoriler'e bakın; uygulamayı kapatıp yeniden açın</td></tr>
+<tr><td>11</td><td>Uçak modunda açın: hata iletisi anlaşılır mı?</td></tr>
+<tr><td>12</td><td>Sistem ekranındaki sorun giderme yardımcısını deneyin</td></tr>
+<tr><td>13</td><td>Serbest kullanım: takıldığınız yeri not edin</td></tr>
+<tr><td>14</td><td>Geri bildirim formunu doldurup gönderin</td></tr>
+</table></div>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Koda Player — 14-Day Closed Test Guide</h1>
+<div class="box"><p><strong>Thank you!</strong> You only need up to 5 minutes a day. Skipping a day is fine, but please do not uninstall the app or leave the test, or the test may not count.</p></div>
+
+<h2>1. Setup</h2>
+<ol>
+  <li>Open the opt-in link you received with the Google account you use on Play and confirm “Become a tester”.</li>
+  <li>Install the app from Google Play on the same page (the first day may take a few hours).</li>
+  <li>Open the app: the usage notice comes first, then the <strong>Test program</strong> screen (later: Settings › top box). Accept the notification permission prompt and tap “I agree”. Notifications start automatically from the first time the app is opened; no other setting is needed.</li>
+</ol>
+
+<h2>2. Every day</h2>
+<ul>
+  <li>Every evening at about 7:30 pm a “Koda Player test: day N / 14” notification arrives; tapping it opens the Test program screen.</li>
+  <li>Do the day's short task (14 tasks). If there is no problem, just tap <strong>All good</strong> in the notification (one tap; it marks the day done and sends the note “task completed without problems”). If something is wrong, tap <strong>Problem</strong>.</li>
+  <li>For a bug, suggestion or something you like, fill in the <strong>Feedback</strong> form and tap <strong>Send</strong>: type, rating (1–5), parts you tried, message. For bugs, say on which screen and what you were doing.</li>
+</ul>
+
+<h2>3. What is sent?</h2>
+<p>Only when you tap “Send” or the notification's “All good”: your choices, message, day number, device model, Android and app version, language, a random install ID and (optionally) a playback report without addresses or passwords. Nothing is sent in the background. Details and deletion right: <a href="gizlilik.html#en">Privacy Policy</a>, Section 12. <strong>Do not write your source address, username or password in the message.</strong></p>
+
+<h2>4. Turning notifications off / leaving</h2>
+<p>The “Evening reminder” switch on the Test program screen turns notifications off. You can leave the test from the Play test page, but leaving before 14 days may affect whether the test counts.</p>
+
+<h2>5. The 14 daily tasks</h2>
+<div class="tablewrap"><table>
+<tr><th>Day</th><th>Task</th></tr>
+<tr><td>1</td><td>Open the app, read the usage notice and add a source</td></tr>
+<tr><td>2</td><td>Channels: browse groups, search, add a channel to favorites</td></tr>
+<tr><td>3</td><td>Player: pause, skip 10 s, pick audio and subtitles, fit to screen</td></tr>
+<tr><td>4</td><td>Program guide: view the program list, set a reminder for a program</td></tr>
+<tr><td>5</td><td>Radio: open a station, change the scenes</td></tr>
+<tr><td>6</td><td>Settings: change the theme color and text weight</td></tr>
+<tr><td>7</td><td>Settings: change the language and change it back; enter a city on Home (weather and prayer times)</td></tr>
+<tr><td>8</td><td>Open the Screen Mirroring screen (try it if you have a second device)</td></tr>
+<tr><td>9</td><td>If you have a TV, navigate with the remote (arrows, OK, Back)</td></tr>
+<tr><td>10</td><td>Check Recently watched and Favorites; close and reopen the app</td></tr>
+<tr><td>11</td><td>Open it in airplane mode: is the error message clear?</td></tr>
+<tr><td>12</td><td>Try the troubleshooting assistant on the System screen</td></tr>
+<tr><td>13</td><td>Free use: note where you got stuck</td></tr>
+<tr><td>14</td><td>Fill in and send the feedback form</td></tr>
+</table></div>
+</section>
+</main>
+</body>
+</html>

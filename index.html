@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Koda Player — Medya Oynatıcı · Media Player</title>
+<meta name="description" content="Koda Player: kendi M3U ve Xtream kaynaklarınızı oynatan medya oynatıcı / a media player for your own M3U and Xtream sources.">
+<style>
+  :root { --bg:#ffffff; --fg:#14202e; --muted:#51606f; --line:#d8e0e8; --accent:#0a6cff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1522; --fg:#e6eef7; --muted:#9bb0c4; --line:#223349; --accent:#6db3ff; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { margin:0 0 .2em; font-size:2rem; }
+  h2 { margin:1.8em 0 .4em; font-size:1.25rem; }
+  .sub { color:var(--muted); margin:0 0 1.6em; }
+  ul { padding-left:1.2em; }
+  a { color:var(--accent); }
+  a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin:1.4em 0; }
+  .row a { padding:8px 16px; border:1px solid var(--line); border-radius:999px; text-decoration:none; font-weight:600; }
+  details { border-top:1px solid var(--line); }
+  details:last-of-type { border-bottom:1px solid var(--line); }
+  summary { cursor:pointer; font-weight:600; padding:.6em 0; }
+  details p { margin:.1em 0 .9em; }
+  footer { margin-top:2.4em; padding-top:1em; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Koda Player</h1>
+<p class="sub">Kendi kaynaklarınız, tek oynatıcı · Your sources, one player</p>
+
+<p lang="tr">Koda Player, sizin eklediğiniz M3U/M3U8 listelerini ve Xtream Codes uyumlu sunucuları düzenleyen ve oynatan bir medya oynatıcıdır; Android TV, Google TV, telefon ve tablette çalışır. Uygulama ile birlikte hiçbir kanal, film, dizi, abonelik veya liste gelmez; içerik sağlamaz ve satmaz.</p>
+<p lang="en">Koda Player is a media player that organizes and plays the M3U/M3U8 lists and Xtream Codes compatible servers that you add yourself, on Android TV, Google TV, phones and tablets. The app ships with no channels, movies, series, subscriptions or lists; it neither provides nor sells content.</p>
+
+<div class="row">
+  <a href="gizlilik.html#tr">Gizlilik Politikası</a>
+  <a href="gizlilik.html#en">Privacy Policy</a>
+  <a href="test.html">Test Rehberi / Tester Guide</a>
+  <a href="inceleme-demo.m3u">Demo list (CC BY, Blender Foundation)</a>
+</div>
+
+<section lang="tr">
+<h2>Sık sorulan sorular</h2>
+<details>
+<summary>Kaynak nasıl eklenir?</summary>
+<p>Uygulamada <strong>Kaynaklar › Yeni Kaynak Ekle</strong> bölümünü açın; M3U/M3U8 adresinizi ya da Xtream bilgilerinizi girip kaydedin ve senkronize edin. Adres ve giriş bilgilerini kaynağı sağlayan taraf verir.</p>
+</details>
+<details>
+<summary>Neden hiç kanal veya film yok?</summary>
+<p>Koda Player yalnızca bir oynatıcıdır: içerik sağlamaz ve satmaz. Yalnızca sizin eklediğiniz ve erişim hakkınız olan kaynakları oynatır.</p>
+</details>
+<details>
+<summary>Yaş sınırı var mı?</summary>
+<p>Evet. Kullanıcıların kendi eklediği kaynakların içeriğini denetleyemediğimiz için uygulama 18 yaş ve üzeri kullanıcılara yöneliktir.</p>
+</details>
+<details>
+<summary>Hangi cihazlarda çalışır?</summary>
+<p>Android 7.0 ve üzerini çalıştıran telefon ve tabletlerde, ayrıca Android TV ve Google TV cihazlarında (kumandanın yön tuşlarıyla) çalışır.</p>
+</details>
+<details>
+<summary>Verilerim nereye gidiyor?</summary>
+<p>Kaynaklarınız ve ayarlarınız cihazınızda saklanır, geliştiriciye gönderilmez; ayrıntılar için <a href="gizlilik.html#tr">Gizlilik Politikası</a>'na bakın.</p>
+</details>
+</section>
+
+<section lang="en">
+<h2>Frequently asked questions</h2>
+<details>
+<summary>How do I add a source?</summary>
+<p>Open <strong>Sources › Add New Source</strong> in the app, enter your M3U/M3U8 address or your Xtream details, then save and sync. Your source provider gives you the address and login.</p>
+</details>
+<details>
+<summary>Why are there no channels or movies?</summary>
+<p>Koda Player is only a player: it does not provide or sell content. It plays only the sources that you add yourself and are entitled to use.</p>
+</details>
+<details>
+<summary>Is there an age limit?</summary>
+<p>Yes. Because we cannot control the content of the sources users add themselves, the app is intended for users aged 18 and over.</p>
+</details>
+<details>
+<summary>Which devices are supported?</summary>
+<p>Phones and tablets running Android 7.0 or later, and Android TV and Google TV devices (operated with the remote's D-pad).</p>
+</details>
+<details>
+<summary>Where does my data go?</summary>
+<p>Your sources and settings stay on your device and are not sent to the developer; see the <a href="gizlilik.html#en">Privacy Policy</a> for details.</p>
+</details>
+</section>
+
+<footer>İletişim / Contact: yazicits@gmail.com · KaMel_YZC</footer>
+</main>
+</body>
+</html>
