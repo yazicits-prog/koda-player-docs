@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alvoo Player — Teste Katıl / Join the Test</title>
+<meta name="description" content="Alvoo Player kapalı teste katılmak için üç dokunuş / Three taps to join the Alvoo Player closed test">
+<style>
+  :root { --bg:#ffffff; --fg:#14202e; --muted:#51606f; --line:#d8e0e8; --accent:#0a6cff; --accent-fg:#ffffff; --card:#f4f7fa; --off:#8a97a5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1522; --fg:#e6eef7; --muted:#9bb0c4; --line:#223349; --accent:#6db3ff; --accent-fg:#06121f; --card:#101e30; --off:#51606f; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:28px 16px 56px; }
+  h1 { font-size:1.6rem; margin:0 0 .3em; line-height:1.25; }
+  .lead { color:var(--muted); margin:0 0 1.4em; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 14px; }
+  .step h2 { font-size:1.05rem; margin:0 0 .2em; }
+  .step p { margin:0 0 .7em; color:var(--muted); font-size:.95rem; }
+  .btn { display:block; text-align:center; text-decoration:none; font-weight:700; padding:14px 16px; border-radius:12px; background:var(--accent); color:var(--accent-fg); }
+  .btn[aria-disabled="true"] { background:var(--off); color:var(--bg); pointer-events:none; }
+  .note { color:var(--muted); font-size:.92rem; margin:1.2em 0 0; }
+  .warn { display:none; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:0 0 14px; }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0 24px; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+
+<section lang="tr">
+<h1>Alvoo Player testine katılın</h1>
+<p class="lead">Üç dokunuş: gruba katılın, teste katılın, Play'den kurun. Hepsinde Play Store'da kullandığınız Google hesabını seçin; hesabınızı Google sayfaları kendiliğinden bulur.</p>
+<div class="warn" id="warn-tr">Bu sayfayı Android telefonunuzda açın; Play Store kurulumu yalnız orada çalışır.</div>
+
+<div class="step">
+  <h2>1. Test grubuna katılın</h2>
+  <p>“Gruba katıl”a dokunun. Bunu bir kez yapmanız yeterli.</p>
+  <a class="btn" id="grup-tr" href="#" rel="noopener">Gruba katıl</a>
+</div>
+
+<div class="step">
+  <h2>2. Teste katılın</h2>
+  <p>Açılan sayfada “Test kullanıcısı ol”u onaylayın. Grup üyeliği birkaç dakika içinde işler; sayfa “erişilemiyor” derse biraz sonra yeniden deneyin.</p>
+  <a class="btn" id="optin-tr" href="#" rel="noopener">Teste katıl</a>
+</div>
+
+<div class="step">
+  <h2>3. Play Store'dan kurun</h2>
+  <p>Kurulumdan sonra uygulamayı açın; test programı ekranı sizi yönlendirir.</p>
+  <a class="btn" id="play-tr" href="https://play.google.com/store/apps/details?id=com.kodaplayer.app" rel="noopener">Play Store'da aç</a>
+</div>
+
+<p class="note">14 gün boyunca uygulamayı kaldırmayın ve testten ayrılmayın; testin geçerli sayılması buna bağlıdır. Ayrıntılar: <a href="test.html">Test Rehberi</a>.</p>
+</section>
+
+<hr>
+
+<section lang="en">
+<h1>Join the Alvoo Player test</h1>
+<p class="lead">Three taps: join the group, join the test, install from Play. Use the Google account you use in the Play Store each time; Google's own pages pick it up for you.</p>
+<div class="warn" id="warn-en">Open this page on your Android phone; the Play Store install only works there.</div>
+
+<div class="step">
+  <h2>1. Join the test group</h2>
+  <p>Tap “Join group”. You only need to do this once.</p>
+  <a class="btn" id="grup-en" href="#" rel="noopener">Join group</a>
+</div>
+
+<div class="step">
+  <h2>2. Join the test</h2>
+  <p>On the page that opens, confirm “Become a tester”. Group membership can take a few minutes; if the page says it is unavailable, try again shortly.</p>
+  <a class="btn" id="optin-en" href="#" rel="noopener">Join the test</a>
+</div>
+
+<div class="step">
+  <h2>3. Install from the Play Store</h2>
+  <p>After installing, open the app; the test programme screen guides you.</p>
+  <a class="btn" id="play-en" href="https://play.google.com/store/apps/details?id=com.kodaplayer.app" rel="noopener">Open in Play Store</a>
+</div>
+
+<p class="note">Please keep the app installed and stay in the test for 14 days; that is what makes the test count. Details: <a href="test.html#en">Tester Guide</a>.</p>
+</section>
+
+</main>
+<script>
+// Geliştirici: iki bağlantıyı buraya yazın (Play Console › Kapalı test › Test kullanıcıları).
+//   grup  : Google Grubu'nun katılım adresi, örn. https://groups.google.com/g/GRUP-ADI
+//   optin : Kapalı testin “Katılım bağlantısı” (https://play.google.com/apps/testing/com.kodaplayer.app)
+// Boş bırakılan düğme pasif görünür ve dokunulamaz.
+var LINKS = { grup: "https://groups.google.com/g/alvoo-player-test", optin: "https://play.google.com/apps/testing/com.kodaplayer.app" };
+
+(function () {
+  function set(id, url, empty) {
+    var a = document.getElementById(id);
+    if (!a) return;
+    if (url) { a.href = url; return; }
+    a.setAttribute("aria-disabled", "true");
+    a.removeAttribute("href");
+    a.textContent = empty;
+  }
+  set("grup-tr", LINKS.grup, "Bağlantı yakında");
+  set("optin-tr", LINKS.optin, "Bağlantı yakında");
+  set("grup-en", LINKS.grup, "Link coming soon");
+  set("optin-en", LINKS.optin, "Link coming soon");
+  if (!/Android/i.test(navigator.userAgent || "")) {
+    document.getElementById("warn-tr").style.display = "block";
+    document.getElementById("warn-en").style.display = "block";
+  }
+})();
+</script>
+</body>
+</html>
