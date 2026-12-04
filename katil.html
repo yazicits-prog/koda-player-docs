@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alvoo Player — Teste Katıl / Join the Test</title>
-<meta name="description" content="Alvoo Player kapalı teste katılmak için üç dokunuş / Three taps to join the Alvoo Player closed test">
+<title>Alvoo Player — Kapalı Test / Closed Test</title>
+<meta name="description" content="Alvoo Player kapalı testi: grup tamamlandı, yalnız mevcut test kullanıcıları için / Alvoo Player closed test: group is full, for existing testers only">
 <style>
   :root { --bg:#ffffff; --fg:#14202e; --muted:#51606f; --line:#d8e0e8; --accent:#0a6cff; --accent-fg:#ffffff; --card:#f4f7fa; --off:#8a97a5; }
   @media (prefers-color-scheme: dark) {
@@ -30,24 +30,18 @@
 <main>
 
 <section lang="tr">
-<h1>Alvoo Player testine katılın</h1>
-<p class="lead">Üç dokunuş: gruba katılın, teste katılın, Play'den kurun. Hepsinde Play Store'da kullandığınız Google hesabını seçin; hesabınızı Google sayfaları kendiliğinden bulur.</p>
+<h1>Alvoo Player kapalı testi</h1>
+<p class="lead"><strong>Test grubu 9 kişiyle tamamlandı; yeni katılım kapalı.</strong> Bu sayfa yalnız gruptaki test kullanıcıları içindir. Her adımda Play Store'da kullandığınız Google hesabını seçin.</p>
 <div class="warn" id="warn-tr">Bu sayfayı Android telefonunuzda açın; Play Store kurulumu yalnız orada çalışır.</div>
 
 <div class="step">
-  <h2>1. Test grubuna katılın</h2>
-  <p>“Gruba katıl”a dokunun. Bunu bir kez yapmanız yeterli.</p>
-  <a class="btn" id="grup-tr" href="#" rel="noopener">Gruba katıl</a>
-</div>
-
-<div class="step">
-  <h2>2. Teste katılın</h2>
-  <p>Açılan sayfada “Test kullanıcısı ol”u onaylayın. Grup üyeliği birkaç dakika içinde işler; sayfa “erişilemiyor” derse biraz sonra yeniden deneyin.</p>
+  <h2>1. Teste katılın</h2>
+  <p>Açılan sayfada “Test kullanıcısı ol”u onaylayın. Sayfa “erişilemiyor” derse grup üyesi olan hesabı seçtiğinizden emin olun.</p>
   <a class="btn" id="optin-tr" href="#" rel="noopener">Teste katıl</a>
 </div>
 
 <div class="step">
-  <h2>3. Play Store'dan kurun</h2>
+  <h2>2. Play Store'dan kurun</h2>
   <p>Kurulumdan sonra uygulamayı açın; test programı ekranı sizi yönlendirir.</p>
   <a class="btn" id="play-tr" href="https://play.google.com/store/apps/details?id=com.kodaplayer.app" rel="noopener">Play Store'da aç</a>
 </div>
@@ -58,24 +52,18 @@
 <hr>
 
 <section lang="en">
-<h1>Join the Alvoo Player test</h1>
-<p class="lead">Three taps: join the group, join the test, install from Play. Use the Google account you use in the Play Store each time; Google's own pages pick it up for you.</p>
+<h1>Alvoo Player closed test</h1>
+<p class="lead"><strong>The test group is full (9 people); new sign-ups are closed.</strong> This page is only for testers already in the group. Use the Google account you use in the Play Store each time.</p>
 <div class="warn" id="warn-en">Open this page on your Android phone; the Play Store install only works there.</div>
 
 <div class="step">
-  <h2>1. Join the test group</h2>
-  <p>Tap “Join group”. You only need to do this once.</p>
-  <a class="btn" id="grup-en" href="#" rel="noopener">Join group</a>
-</div>
-
-<div class="step">
-  <h2>2. Join the test</h2>
-  <p>On the page that opens, confirm “Become a tester”. Group membership can take a few minutes; if the page says it is unavailable, try again shortly.</p>
+  <h2>1. Join the test</h2>
+  <p>On the page that opens, confirm “Become a tester”. If it says the page is unavailable, make sure you picked the account that is in the group.</p>
   <a class="btn" id="optin-en" href="#" rel="noopener">Join the test</a>
 </div>
 
 <div class="step">
-  <h2>3. Install from the Play Store</h2>
+  <h2>2. Install from the Play Store</h2>
   <p>After installing, open the app; the test programme screen guides you.</p>
   <a class="btn" id="play-en" href="https://play.google.com/store/apps/details?id=com.kodaplayer.app" rel="noopener">Open in Play Store</a>
 </div>
@@ -85,11 +73,10 @@
 
 </main>
 <script>
-// Geliştirici: iki bağlantıyı buraya yazın (Play Console › Kapalı test › Test kullanıcıları).
-//   grup  : Google Grubu'nun katılım adresi, örn. https://groups.google.com/g/GRUP-ADI
-//   optin : Kapalı testin “Katılım bağlantısı” (https://play.google.com/apps/testing/com.kodaplayer.app)
+// Test grubu 9 kişide sabit (Google Grubu: yalnız davet edilenler katılabilir). Grup katılım düğmesi kaldırıldı.
+//   optin : Kapalı testin “Katılım bağlantısı” (Play Console › Kapalı test › Test kullanıcıları)
 // Boş bırakılan düğme pasif görünür ve dokunulamaz.
-var LINKS = { grup: "https://groups.google.com/g/alvoo-player-test", optin: "https://play.google.com/apps/testing/com.kodaplayer.app" };
+var LINKS = { optin: "https://play.google.com/apps/testing/com.kodaplayer.app" };
 
 (function () {
   function set(id, url, empty) {
@@ -100,9 +87,7 @@ var LINKS = { grup: "https://groups.google.com/g/alvoo-player-test", optin: "htt
     a.removeAttribute("href");
     a.textContent = empty;
   }
-  set("grup-tr", LINKS.grup, "Bağlantı yakında");
   set("optin-tr", LINKS.optin, "Bağlantı yakında");
-  set("grup-en", LINKS.grup, "Link coming soon");
   set("optin-en", LINKS.optin, "Link coming soon");
   if (!/Android/i.test(navigator.userAgent || "")) {
     document.getElementById("warn-tr").style.display = "block";
