@@ -35,7 +35,7 @@
 <!-- ===================================================================== TÜRKÇE -->
 <section id="tr" lang="tr">
 <h1>Alvoo Player — Gizlilik Politikası</h1>
-<p class="meta">Son güncelleme: 25 Kasım 2026 · Geliştirici: KaMel_YZC · İletişim: yazicits@gmail.com</p>
+<p class="meta">Son güncelleme: 7 Aralık 2026 · Geliştirici: KaMel_YZC · İletişim: yazicits@gmail.com</p>
 
 <div class="box"><p><strong>Kısaca:</strong> Alvoo Player, sizin eklediğiniz medya kaynaklarını oynatan ve düzenleyen bir oynatıcıdır; içerik sağlamaz. Geliştiricinin sunucusu, hesabı, reklamı, analitiği veya izleme aracı yoktur. Geliştirici hiçbir kişisel veriyi toplamaz, saklamaz ya da satmaz. Verileriniz cihazınızda kalır. Tek istisna: yalnızca Google Play kapalı test paketinde, siz “Gönder”e dokunursanız ilettiğiniz geri bildirimdir (Bölüm 12).</p></div>
 
@@ -54,19 +54,21 @@
 <div class="tablewrap"><table>
 <tr><th>Hizmet</th><th>Amaç</th><th>Gönderilen veri</th></tr>
 <tr><td>ipwho.is</td><td>Şehir girmediyseniz yaklaşık konum</td><td>IP adresi</td></tr>
-<tr><td>Open-Meteo</td><td>Hava durumu; şehir arama</td><td>Yaklaşık koordinat veya yazdığınız şehir adı</td></tr>
+<tr><td>ipapi.co, get.geojs.io</td><td>Yalnızca ipwho.is yanıt vermezse yedek olarak yaklaşık konum</td><td>IP adresi</td></tr>
+<tr><td>Open-Meteo (ECMWF tahmin verisi)</td><td>Hava durumu; şehir arama</td><td>Yaklaşık koordinat veya yazdığınız şehir adı</td></tr>
 <tr><td>Aladhan</td><td>Namaz vakitleri</td><td>Yaklaşık koordinat, ay ve yıl</td></tr>
 <tr><td>Nager.Date</td><td>Resmî tatiller</td><td>Ülke kodu, yıl</td></tr>
 <tr><td>Frankfurter (Avrupa Merkez Bankası verileri)</td><td>Döviz kurları</td><td>Para birimi kodları</td></tr>
+<tr><td>open.er-api.com</td><td>Avrupa Merkez Bankası listesinde olmayan para birimlerinin kurları (yedek)</td><td>Para birimi kodu</td></tr>
 <tr><td>CoinGecko</td><td>Altın ve bitcoin fiyatı</td><td>Para birimi</td></tr>
 <tr><td>Radio Browser</td><td>Çevrimiçi radyo listesi; istasyon dinlenme sayacı</td><td>Ülke kodu; uygulama adı ve sürümü; çaldığınız istasyonun kimliği</td></tr>
-<tr><td>Ezan kayıtlarının sunucusu (Ayarlar'da sabit bağlantılar)</td><td>Yalnız “Ezanları İndir”e dokunup onaylayınca vakit vakit ezan kaydını indirmek</td><td>Dosya isteği (sunucu IP adresinizi görür)</td></tr>
 <tr><td>Radyo yayın sunucuları</td><td>Seçtiğiniz radyoyu çalmak</td><td>Yayın isteği (sunucu IP adresinizi görür)</td></tr>
+<tr><td>Cloudflare (speed.cloudflare.com)</td><td>İnternet hızını ölçüp oynatma tamponunu cihazınıza göre ayarlamak: açılışta en çok haftada bir ya da bağlantı türü değişince kendiliğinden, yayın açıkken yapılmaz; Sistem ekranından elle de başlatılabilir</td><td>Yalnızca deneme verisi indirme isteği; sizinle ilgili veri gönderilmez (IP adresiniz hizmete ulaşır)</td></tr>
 <tr><td>Listenizde yazan logo, afiş ve program rehberi adresleri</td><td>Kanal logoları, afişler, program rehberi</td><td>Görsel veya rehber isteği (o sunucu IP adresinizi görür)</td></tr>
 </table></div>
 
 <h2>4. Konum</h2>
-<p>Uygulama GPS veya hassas konum izni istemez. Hava durumu ve namaz vakitleri için Ayarlar'da şehir girmezseniz yaklaşık konumunuz IP adresinizden (ipwho.is) belirlenir. Şehir girerseniz IP ile konum çözümlemesi yapılmaz.</p>
+<p>Uygulama GPS veya hassas konum izni istemez. Hava durumu ve namaz vakitleri için Ayarlar'da şehir girmezseniz yaklaşık konumunuz IP adresinizden (ipwho.is; o yanıt vermezse ipapi.co veya get.geojs.io) belirlenir. Şehir girerseniz IP ile konum çözümlemesi yapılmaz.</p>
 
 <h2>5. Ekran yansıtma ve "TV'ye Gönder"</h2>
 <p>Bu özellikler yalnızca yerel ağınızda çalışır ve sizin başlatmanızla açılır. Ekran yansıtma her oturumda sistemin onay penceresini gösterir; ekran görüntüsü geliştiriciye veya internete gönderilmez. "TV'ye Gönder", aynı ağdaki TV'leri bulmak için ağda (UPnP/SSDP) arama yapar; yayın adresi yalnızca seçtiğiniz TV'ye iletilir. Bu adres sağlayıcınıza göre kullanıcı adı ve şifrenizi içerebilir ve yerel ağda şifrelenmeden gider; yalnızca güvendiğiniz ağlarda kullanın. Telefondan TV'ye yansıtma görüntüsü de yerel ağda şifrelenmeden iletilir; bilgisayar tarayıcısından yansıtma HTTPS ile (TV'nin kendi sertifikası) şifrelenir. Yansıtma bağlantıları yalnızca yerel ağdan kabul edilir ve TV'deki 6 haneli kodla eşleşir.</p>
@@ -78,7 +80,7 @@
 <p>Play sürümünde, uygulamayı bir süre kullandıktan sonra Google Play bir değerlendirme kartı gösterebilir. Kartı Google gösterir ve işler (<a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>); uygulama puanınızı veya yorumunuzu görmez. Uygulama yalnızca cihazda kaç oynatma yapıldığını sayan küçük bir sayaç tutar; bu sayaç hiçbir yere gönderilmez. Ayarlar'daki "Uygulamayı öner" düğmesi yalnızca uygulamanın adını ve Google Play bağlantısını paylaşır; kaynaklarınız veya hesap bilgileriniz asla paylaşılmaz.</p>
 
 <h2>8. Yapay zekâ düğmeleri</h2>
-<p>"YZ" düğmeleri, seçtiğiniz asistanı (Google Gemini, ChatGPT, Microsoft Copilot, Claude) kendi uygulaması veya web sitesi üzerinden açar; Alvoo Player bu hizmetlere veri göndermez. Yerleşik "Kode Copilot" yardımcısı tamamen cihaz içinde çalışır.</p>
+<p>"YZ" düğmeleri, seçtiğiniz asistanı (Google Gemini, ChatGPT, Microsoft Copilot, Claude) kendi uygulaması veya web sitesi üzerinden açar; Alvoo Player bu hizmetlere veri göndermez. Yerleşik "Kode Copilot" yardımcısı tamamen cihaz içinde çalışır. Google Play sürümündeki YouTube düğmesi resmî YouTube uygulamasını (yoksa youtube.com'u tarayıcınızda) açar; YouTube uygulama içinde oynatılmaz ve Alvoo Player YouTube'a veri göndermez (YouTube'un kendi gizlilik politikası geçerlidir).</p>
 
 <h2>9. Çocuklar</h2>
 <p>Uygulama çocuklara yönelik değildir ve 18 yaş altındaki kişilerden bilerek veri toplamaz.</p>
@@ -92,10 +94,12 @@
 <h2>12. Kapalı test sürümü (yalnızca Google Play kapalı test kanalı)</h2>
 <p>Kapalı test için ayrı bir paket dağıtılır (sürüm adı “-kapali-test” ile biter). Herkese açık üretim sürümünde “Test programı” ekranı, test bildirimleri ve aşağıdaki veri akışı <strong>yoktur</strong>. Test paketinde:</p>
 <ul>
-  <li><strong>Bildirimler:</strong> uygulama ilk açıldığında 14 gün boyunca her akşam yaklaşık 19:30'da günün görevi bildirimi kendiliğinden başlar (Android bildirim izni gerekir); Test programı ekranındaki anahtarla kapatabilirsiniz. Bildirimler cihazda zamanlanır ve üretilir, bir sunucudan gelmez; bunun için veri gönderilmez.</li>
+  <li><strong>Bildirimler:</strong> uygulama ilk açıldığında 14 gün boyunca her gün yaklaşık 16:00, 18:00, 19:30 (günün görevi) ve 21:00'da kısa hatırlatmalar kendiliğinden başlar (Android bildirim izni gerekir). O gün uygulamayı en az 3 dakika kullandıysanız ziyaret hatırlatması gelmez. Test programı ekranındaki anahtarla kapatabilirsiniz. Bildirimler cihazda zamanlanır ve üretilir, bir sunucudan gelmez; bunun için veri gönderilmez.</li>
+  <li><strong>Kullanım sayacı:</strong> test paketi her gün uygulamanın kaç kez açıldığını, kaç dakika kullanıldığını ve hangi bölümlerin (ör. Kanallar, Oynatıcı, Radyo) açıldığını yalnızca cihazınızda sayar; günün görevine uyan bölümü açtığınızda görev kendiliğinden tamamlanır ve gereksiz hatırlatma gelmez.</li>
+  <li><strong>Otomatik günlük özet (isteğe bağlı, varsayılan kapalı):</strong> yalnızca Test programı ekranında “Açık olsun”a dokunursanız, bu sayaçların günlük özeti (gün numarası, açılış sayısı, dakika, bölüm adları, görevin yapılıp yapılmadığı, aşağıdaki cihaz bilgileri ve kurulum kimliği) her gün yaklaşık 21:00'da ve gün bittiğinde arka planda aynı test sunucusuna gönderilir. Kanal adı, kaynak adresi, şifre ve konum gönderilmez. Aynı ekrandaki anahtarla istediğiniz zaman kapatabilirsiniz.</li>
   <li><strong>Katılım:</strong> ekrandaki “Katılıyorum”a siz dokunmadan hiçbir veri gönderilmez.</li>
-  <li><strong>Geri bildirim:</strong> yalnızca siz “Gönder”e (ya da bildirimdeki “Sorunsuz” düğmesine; bu yalnız “Günün görevi sorunsuz tamamlandı.” notunu, gün numarasını ve aşağıdaki cihaz bilgilerini gönderir) dokunduğunuzda, geliştiricinin Google Apps Script tabanlı test sunucusuna (Google altyapısı) HTTPS ile iletilir: seçtiğiniz tür (hata, öneri, beğeni), puan, denediğiniz bölümler, yazdığınız mesaj, gün numarası, cihaz üreticisi ve modeli, Android ve uygulama sürümü, dil, uygulamanın ürettiği rastgele kurulum kimliği ve (siz açık bırakırsanız) kaynak adresi, kullanıcı adı veya şifre içermeyen oynatma raporu. Ad, e-posta, konum, kişi listesi, reklam kimliği, kaynak adresi ve şifre gönderilmez; mesajınızdaki adres ve şifre benzeri kalıplar gönderilmeden önce ayıklanır, yine de mesaja kişisel bilgi yazmayın.</li>
-  <li><strong>Arka plan:</strong> uygulama arka planda veri göndermez. Gönderilemeyen geri bildirim cihazda bekler ve Test programı ekranını açtığınızda yeniden denenir.</li>
+  <li><strong>Geri bildirim:</strong> yalnızca siz “Gönder”e (ya da bildirimdeki “Sorunsuz” düğmesine; bu yalnız “Günün görevi sorunsuz tamamlandı.” notunu, gün numarasını ve aşağıdaki cihaz bilgilerini gönderir) dokunduğunuzda, geliştiricinin Google Apps Script tabanlı test sunucusuna (Google altyapısı) HTTPS ile iletilir: seçtiğiniz tür (hata, öneri, beğeni), puan, denediğiniz bölümler, yazdığınız mesaj, gün numarası, cihaz üreticisi ve modeli, Android ve uygulama sürümü, dil, uygulamanın ürettiği rastgele kurulum kimliği ve (siz açık bırakırsanız) oynatma raporu: yalnızca görüntü ve akış ölçümleri ile hata kayıtları; kanal ve içerik adları, kaynak adresi, kullanıcı adı ve şifre gönderilmeden önce çıkarılır. Ad, e-posta, konum, kişi listesi, reklam kimliği, kaynak adresi ve şifre gönderilmez; mesajınızdaki adres ve şifre benzeri kalıplar gönderilmeden önce ayıklanır, yine de mesaja kişisel bilgi yazmayın.</li>
+  <li><strong>Arka plan:</strong> otomatik günlük özeti açmadıysanız uygulama arka planda veri göndermez. Gönderilemeyen geri bildirim cihazda bekler ve Test programı ekranını açtığınızda ya da “Şimdi yeniden dene”ye dokunduğunuzda yeniden denenir. Gönderim sırasında uygulama, güncel test sunucusunun adresini öğrenmek için bu sitedeki küçük bir adres dosyasını (sunucu.json) okur; bu istek hiçbir kullanıcı verisi içermez ve yalnızca bir geri bildirim gönderilirken ya da bekleyenler yeniden denenirken yapılır (siteyi barındıran GitHub, her web isteğinde olduğu gibi IP adresinizi görebilir).</li>
   <li><strong>Amaç ve süre:</strong> hataları düzeltmek ve kapalı test sürecini belgelemek. Geliştirici bu kayıtları test sona erdikten sonra en geç 90 gün içinde siler; bunları satmaz, reklam veya profilleme için kullanmaz, kurulum kimliğini başka bir kimlikle eşleştirmez.</li>
   <li><strong>Silme:</strong> Test programı ekranının altında görünen kurulum kimliğinizi iletişim adresine yazarak kayıtlarınızın silinmesini isteyebilirsiniz.</li>
 </ul>
@@ -109,7 +113,7 @@
 <!-- ===================================================================== ENGLISH -->
 <section id="en" lang="en">
 <h1>Alvoo Player — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 · Developer: KaMel_YZC · Contact: yazicits@gmail.com</p>
+<p class="meta">Last updated: 7 December 2026 · Developer: KaMel_YZC · Contact: yazicits@gmail.com</p>
 
 <div class="box"><p><strong>In short:</strong> Alvoo Player plays and organizes the media sources that you add yourself; it provides no content. The developer runs no server, account system, advertising, analytics or tracking. The developer does not collect, store or sell any personal data. Your data stays on your device. The only exception: in the Google Play closed-test build only, the feedback you choose to send by tapping “Send” (Section 12).</p></div>
 
@@ -128,19 +132,21 @@
 <div class="tablewrap"><table>
 <tr><th>Service</th><th>Purpose</th><th>Data sent</th></tr>
 <tr><td>ipwho.is</td><td>Approximate location if you have not entered a city</td><td>IP address</td></tr>
-<tr><td>Open-Meteo</td><td>Weather; city search</td><td>Approximate coordinates or the city name you type</td></tr>
+<tr><td>ipapi.co, get.geojs.io</td><td>Backup approximate location, only if ipwho.is does not respond</td><td>IP address</td></tr>
+<tr><td>Open-Meteo (ECMWF forecast data)</td><td>Weather; city search</td><td>Approximate coordinates or the city name you type</td></tr>
 <tr><td>Aladhan</td><td>Prayer times</td><td>Approximate coordinates, month and year</td></tr>
 <tr><td>Nager.Date</td><td>Public holidays</td><td>Country code, year</td></tr>
 <tr><td>Frankfurter (European Central Bank data)</td><td>Exchange rates</td><td>Currency codes</td></tr>
+<tr><td>open.er-api.com</td><td>Rates for currencies not covered by the European Central Bank list (backup)</td><td>Currency code</td></tr>
 <tr><td>CoinGecko</td><td>Gold and bitcoin prices</td><td>Currency</td></tr>
 <tr><td>Radio Browser</td><td>Online radio station list; station play counter</td><td>Country code; app name and version; the ID of the station you play</td></tr>
-<tr><td>Adhan recording server (fixed links in Settings)</td><td>Downloading the adhan recording for each prayer time, only after you tap “Download Adhans” and confirm</td><td>File request (the server sees your IP address)</td></tr>
 <tr><td>Radio stream servers</td><td>Playing the station you choose</td><td>Stream request (the server sees your IP address)</td></tr>
+<tr><td>Cloudflare (speed.cloudflare.com)</td><td>Measuring your internet speed to tune the playback buffer to your device: automatically at launch at most once a week or when the connection type changes, never while a stream is playing; you can also start it from the System screen</td><td>Only a test-data download request; no data about you is sent (your IP address reaches the service)</td></tr>
 <tr><td>Logo, poster and program-guide addresses listed in your source</td><td>Channel logos, posters, program guide</td><td>Image or guide request (that server sees your IP address)</td></tr>
 </table></div>
 
 <h2>4. Location</h2>
-<p>The app does not request GPS or precise location permission. For weather and prayer times, if you have not entered a city in Settings, your approximate location is derived from your IP address (ipwho.is). If you enter a city, no IP-based lookup is made.</p>
+<p>The app does not request GPS or precise location permission. For weather and prayer times, if you have not entered a city in Settings, your approximate location is derived from your IP address (ipwho.is; if it does not respond, ipapi.co or get.geojs.io). If you enter a city, no IP-based lookup is made.</p>
 
 <h2>5. Screen mirroring and "Send to TV"</h2>
 <p>These features work only on your local network and only when you start them. Screen mirroring shows the system's confirmation dialog in every session; the screen image is not sent to the developer or to the internet. "Send to TV" searches the local network (UPnP/SSDP) for TVs; the stream address is sent only to the TV you pick. Depending on your provider, this address may contain your username and password, and it travels unencrypted on the local network; use it only on networks you trust. Phone-to-TV mirroring video is also sent unencrypted on the local network; mirroring from a computer browser is encrypted with HTTPS (the TV's own certificate). Mirroring connections are accepted only from the local network and are paired with the 6-digit code shown on the TV.</p>
@@ -152,7 +158,7 @@
 <p>In the Play version, after you have used the app for a while, Google Play may show a review card. Google displays and processes the card (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>); the app does not see your rating or comment. The app keeps a small on-device counter of how many times you played something; it is never sent anywhere. The "Recommend the app" button in Settings shares only the app name and its Google Play link; your sources or account details are never shared.</p>
 
 <h2>8. AI buttons</h2>
-<p>The "AI" buttons open the assistant you chose (Google Gemini, ChatGPT, Microsoft Copilot, Claude) through its own app or website; Alvoo Player sends no data to them. The built-in "Kode Copilot" helper runs entirely on the device.</p>
+<p>The "AI" buttons open the assistant you chose (Google Gemini, ChatGPT, Microsoft Copilot, Claude) through its own app or website; Alvoo Player sends no data to them. The built-in "Kode Copilot" helper runs entirely on the device. In the Google Play version, the YouTube button opens the official YouTube app (or youtube.com in your browser if the app is not installed); YouTube is not played inside the app and Alvoo Player sends no data to YouTube (YouTube's own privacy policy applies).</p>
 
 <h2>9. Children</h2>
 <p>The app is not directed to children and does not knowingly collect data from anyone under 18.</p>
@@ -166,10 +172,12 @@
 <h2>12. Closed-test build (Google Play closed-test track only)</h2>
 <p>A separate package is distributed for the closed test (its version name ends in “-kapali-test”). The public production version has <strong>no</strong> “Test program” screen, test notifications or the data flow below. In the test package:</p>
 <ul>
-  <li><strong>Notifications:</strong> when the app is first opened, a notification with the day's task starts automatically every evening at about 7:30 pm for 14 days (needs Android's notification permission); you can turn it off with the switch on the Test program screen. Notifications are scheduled and generated on the device, not by a server, and no data is sent for them.</li>
+  <li><strong>Notifications:</strong> when the app is first opened, short reminders start automatically every day for 14 days at about 4:00 pm, 6:00 pm, 7:30 pm (the day's task) and 9:00 pm (needs Android's notification permission). If you have used the app for at least 3 minutes that day, the visit reminders are skipped. You can turn them off with the switch on the Test program screen. Notifications are scheduled and generated on the device, not by a server, and no data is sent for them.</li>
+  <li><strong>Usage counter:</strong> the test build counts, on your device only, how many times the app is opened each day, how many minutes it is used and which sections (e.g. Channels, Player, Radio) are opened; when you open the section that matches the day's task, the task is marked done automatically and unnecessary reminders are skipped.</li>
+  <li><strong>Automatic daily summary (optional, off by default):</strong> only if you tap “Turn it on” on the Test program screen, a daily summary of these counters (day number, number of opens, minutes, section names, whether the task was done, the device details below and the install ID) is sent in the background to the same test server at about 9:00 pm and when the day ends. Channel names, source addresses, passwords and location are not sent. You can turn it off at any time with the switch on the same screen.</li>
   <li><strong>Joining:</strong> no data is sent until you tap “I agree” on that screen.</li>
-  <li><strong>Feedback:</strong> only when you tap “Send” (or the “All good” button in the notification, which sends only the note “Günün görevi sorunsuz tamamlandı.” [“The day's task was completed without problems”], the day number and the device details below), the following is sent over HTTPS to the developer's Google Apps Script based test server (Google infrastructure): the type you chose (bug, suggestion, like), rating, the parts you tried, your message, the day number, device manufacturer and model, Android and app version, language, a random install ID generated by the app and, if you leave it on, a playback report that contains no source address, username or password. Name, email, location, contacts, advertising ID, source address and password are not sent; address- and password-like patterns in your message are stripped before sending, but please do not write personal information in the message.</li>
-  <li><strong>Background:</strong> the app sends nothing in the background. Feedback that could not be sent stays on the device and is retried when you open the Test program screen.</li>
+  <li><strong>Feedback:</strong> only when you tap “Send” (or the “All good” button in the notification, which sends only the note “Günün görevi sorunsuz tamamlandı.” [“The day's task was completed without problems”], the day number and the device details below), the following is sent over HTTPS to the developer's Google Apps Script based test server (Google infrastructure): the type you chose (bug, suggestion, like), rating, the parts you tried, your message, the day number, device manufacturer and model, Android and app version, language, a random install ID generated by the app and, if you leave it on, a playback report containing only picture and stream measurements and error records; channel and content names, source address, username and password are removed before sending. Name, email, location, contacts, advertising ID, source address and password are not sent; address- and password-like patterns in your message are stripped before sending, but please do not write personal information in the message.</li>
+  <li><strong>Background:</strong> unless you turn on the automatic daily summary, the app sends nothing in the background. Feedback that could not be sent stays on the device and is retried when you open the Test program screen or tap “Try again now”. When sending, the app reads a small address file on this site (sunucu.json) to learn the current test server address; that request contains no user data and is made only when feedback is sent or pending feedback is retried (GitHub, which hosts the site, can see your IP address as with any web request).</li>
   <li><strong>Purpose and retention:</strong> fixing bugs and documenting the closed test. The developer deletes these records no later than 90 days after the test ends; they are not sold, not used for advertising or profiling, and the install ID is not matched with any other identifier.</li>
   <li><strong>Deletion:</strong> email the install ID shown at the bottom of the Test program screen to the contact address to have your records deleted.</li>
 </ul>
