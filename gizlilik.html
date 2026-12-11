@@ -35,19 +35,19 @@
 <!-- ===================================================================== TÜRKÇE -->
 <section id="tr" lang="tr">
 <h1>Alvoo Player — Gizlilik Politikası</h1>
-<p class="meta">Son güncelleme: 10 Aralık 2026 · Geliştirici: KaMel_YZC · İletişim: yazicits@gmail.com</p>
+<p class="meta">Son güncelleme: 11 Aralık 2026 · Geliştirici: KaMel_YZC · İletişim: yazicits@gmail.com</p>
 
 <div class="box"><p><strong>Kısaca:</strong> Alvoo Player, sizin eklediğiniz medya kaynaklarını oynatan ve düzenleyen bir oynatıcıdır; içerik sağlamaz. Geliştiricinin sunucusu, hesabı, reklamı, analitiği veya izleme aracı yoktur. Geliştirici hiçbir kişisel veriyi toplamaz, saklamaz ya da satmaz. Verileriniz cihazınızda kalır. Tek istisna: yalnızca Google Play kapalı test paketinde, siz “Gönder”e dokunursanız ilettiğiniz geri bildirimdir (Bölüm 12).</p></div>
 
 <h2>1. Cihazınızda saklanan veriler (geliştiriciye gönderilmez)</h2>
 <ul>
-  <li><strong>Kaynaklar:</strong> eklediğiniz sunucu/liste adresi, kullanıcı adı ve şifre. Kaynak kaydında Android Keystore ile (AES-256-GCM) şifrelenerek saklanır; uygulama yedeklemesi kapalıdır. Kanal listesi önbelleğindeki yayın ve program rehberi adresleri (sağlayıcınıza göre kullanıcı adı ve şifreyi içerebilir) uygulamanın diğer uygulamaların erişemediği özel deposunda şifresiz durur.</li>
-  <li><strong>Kullanım verileri:</strong> favoriler, izleme geçmişi, kaldığınız yer, ayarlar, takvim notları, program hatırlatıcıları, indirdiğiniz film/bölümler ve önbellekler (görseller, program rehberi, film önbelleği).</li>
+  <li><strong>Kaynaklar:</strong> eklediğiniz sunucu/liste adresi, kullanıcı adı ve şifre. Kaynak kaydında Android Keystore ile (AES-256-GCM) şifrelenerek saklanır; Android'in otomatik bulut ve cihazdan cihaza yedeği bu verileri taşımaz (uygulama yedeklemesi kapalıdır). Kanal listesi önbelleğindeki yayın ve program rehberi adresleri (sağlayıcınıza göre kullanıcı adı ve şifreyi içerebilir) uygulamanın diğer uygulamaların erişemediği özel deposunda şifresiz durur.</li>
+  <li><strong>Kullanım verileri:</strong> favoriler, izleme geçmişi, kaldığınız yer, kanal ve film/dizi başına ses ve altyazı seçimleri, ayarlar, takvim notları, program hatırlatıcıları, indirdiğiniz film/bölümler ve önbellekler (görseller, program rehberi, film önbelleği).</li>
   <li>Uygulamayı kaldırdığınızda veya uygulama verilerini temizlediğinizde bunların tümü silinir.</li>
 </ul>
 
 <h2>2. Kendi kaynaklarınız</h2>
-<p>Sunucu adresiniz, kullanıcı adınız ve şifreniz yalnızca sizin eklediğiniz sunucuya gönderilir. Yayınları oynatmak için doğrudan o sunucuya bağlanılır; sunucu IP adresinizi görür ve kendi gizlilik uygulamaları geçerlidir. Sunucunuz şifrelenmemiş <code>http</code> kullanıyorsa bağlantı şifrelenmez ve kullanıcı adınız ile şifreniz ağda açık gidebilir. Bu sizin seçiminizdir; uygulama, kaynak ekleme formunda adres <code>http</code> ise sizi uyarır. Uygulamanın kendi servis istekleri yalnızca HTTPS ile yapılır.</p>
+<p>Sunucu adresiniz, kullanıcı adınız ve şifreniz yalnızca sizin eklediğiniz sunucuya gönderilir. Yayınları oynatmak için doğrudan o sunucuya bağlanılır; sunucu IP adresinizi görür ve kendi gizlilik uygulamaları geçerlidir. Sunucunuz şifrelenmemiş <code>http</code> kullanıyorsa bağlantı şifrelenmez ve kullanıcı adınız ile şifreniz ağda açık gidebilir. Bu sizin seçiminizdir; uygulama, kaynak ekleme formunda adres <code>http</code> ise sizi uyarır. Uygulamanın kendi servis istekleri yalnızca HTTPS ile yapılır. Arşivden (geri) izleme istekleri de canlı yayın gibi yalnızca sizin sunucunuza gider.</p>
 
 <h2>3. Üçüncü taraf hizmetlere gönderilen veriler</h2>
 <p>Aşağıdaki hizmetlerle iletişim, ilgili özelliği kullandığınızda kurulur. Her bağlantıda, internet bağlantısının doğası gereği, IP adresiniz ilgili hizmete ulaşır; hizmetler bunu kendi gizlilik politikalarına uygun olarak kısa süre günlüğe kaydedebilir. Bu istekler geliştiricinin sunucularından geçmez.</p>
@@ -63,7 +63,7 @@
 <tr><td>CoinGecko</td><td>Altın ve bitcoin fiyatı</td><td>Para birimi</td></tr>
 <tr><td>Radio Browser</td><td>Çevrimiçi radyo listesi; istasyon dinlenme sayacı</td><td>Ülke kodu; uygulama adı ve sürümü; çaldığınız istasyonun kimliği</td></tr>
 <tr><td>Radyo yayın sunucuları</td><td>Seçtiğiniz radyoyu çalmak</td><td>Yayın isteği (sunucu IP adresinizi görür)</td></tr>
-<tr><td>Cloudflare (speed.cloudflare.com)</td><td>İnternet hızını ölçüp oynatma tamponunu cihazınıza göre ayarlamak: açılışta en çok haftada bir ya da bağlantı türü değişince kendiliğinden, yayın açıkken yapılmaz; Sistem ekranından elle de başlatılabilir</td><td>Yalnızca deneme verisi indirme isteği; sizinle ilgili veri gönderilmez (IP adresiniz hizmete ulaşır)</td></tr>
+<tr><td>Cloudflare (speed.cloudflare.com)</td><td>İnternet hızını ölçüp oynatma tamponunu cihazınıza göre ayarlamak: açılışta en çok haftada bir ya da bağlantı türü değişince kendiliğinden, yayın açıkken yapılmaz; Sistem ekranından elle de başlatılabilir; çoklu ekran açılırken son ölçüm 24 saatten eskiyse ölçüm yeniden yapılabilir</td><td>Yalnızca deneme verisi indirme isteği; sizinle ilgili veri gönderilmez (IP adresiniz hizmete ulaşır)</td></tr>
 <tr><td>Listenizde yazan logo, afiş ve program rehberi adresleri</td><td>Kanal logoları, afişler, program rehberi</td><td>Görsel veya rehber isteği (o sunucu IP adresinizi görür)</td></tr>
 </table></div>
 
@@ -105,7 +105,15 @@
   <li><strong>Silme:</strong> Test programı ekranının altında görünen kurulum kimliğinizi iletişim adresine yazarak kayıtlarınızın silinmesini isteyebilirsiniz.</li>
 </ul>
 
-<h2>13. Değişiklikler ve iletişim</h2>
+<h2>13. Yedekleme ve cihazdan cihaza aktarım (isteğe bağlı; yalnızca siz başlatırsanız)</h2>
+<p>Bu özellik, uygulamanın yedekleme özelliği bulunan sürümlerinde yer alır; siz başlatmadıkça hiçbir şey yazılmaz ya da gönderilmez. Android'in kendi bulut ve cihazdan cihaza yedeği uygulama verisini taşımaz; bu bölümdeki yöntemler onun yerine geçmez.</p>
+<ul>
+<li><strong>Yedek dosyası:</strong> isterseniz kaynaklarınızı (adres, kullanıcı adı ve şifre dahil), favorilerinizi, kanal sıralamanızı, izleme geçmişinizi, film/dizi ilerlemenizi, ayarlarınızı, ses/altyazı seçimlerinizi ve radyo favorilerinizi tek bir dosyaya yedekleyebilirsiniz. Dosya, sizin belirlediğiniz şifreyle şifrelenir (AES-256-GCM; anahtar PBKDF2 ile türetilir). Şifrenizi kaybederseniz dosya açılamaz; geliştirici kurtaramaz.</li>
+<li><strong>Dosyanın yeri:</strong> dosyayı nereye kaydedeceğinizi siz seçersiniz (cihaz, USB bellek, Google Drive vb.; Android'in dosya seçicisi). Bir bulut hizmetine kaydederseniz o hizmetin gizlilik politikası geçerlidir. Geliştiriciye hiçbir veri gitmez; geliştiricinin sunucusu yoktur (Bölüm 12'deki kapalı test geri bildirimi hariç).</li>
+<li><strong>Cihazdan cihaza aktarım:</strong> yalnızca yerel ağda ve iki cihazda da siz başlattığınızda çalışır. Alıcı cihazın ekranında tek kullanımlık bir kod görünür; veri, bu koddan türetilen anahtarla şifrelenerek gönderilir. Kod ağdan geçmez ve veri yerel ağdan çıkmaz. Cihazlar birbirini yerel ağda Android ağ servis keşfi (NSD) ile bulur. Yerel ağdan alınan yedek, alıcı cihazda siz onaylamadan geri yüklenmez.</li>
+</ul>
+
+<h2>14. Değişiklikler ve iletişim</h2>
 <p>Bu politika güncellenebilir; geçerli sürüm bu sayfada yayınlanır ve yukarıdaki tarihi taşır. Sorularınız için: KaMel_YZC, yazicits@gmail.com.</p>
 </section>
 
@@ -114,19 +122,19 @@
 <!-- ===================================================================== ENGLISH -->
 <section id="en" lang="en">
 <h1>Alvoo Player — Privacy Policy</h1>
-<p class="meta">Last updated: 10 December 2026 · Developer: KaMel_YZC · Contact: yazicits@gmail.com</p>
+<p class="meta">Last updated: 11 December 2026 · Developer: KaMel_YZC · Contact: yazicits@gmail.com</p>
 
 <div class="box"><p><strong>In short:</strong> Alvoo Player plays and organizes the media sources that you add yourself; it provides no content. The developer runs no server, account system, advertising, analytics or tracking. The developer does not collect, store or sell any personal data. Your data stays on your device. The only exception: in the Google Play closed-test build only, the feedback you choose to send by tapping “Send” (Section 12).</p></div>
 
 <h2>1. Data stored on your device (never sent to the developer)</h2>
 <ul>
-  <li><strong>Sources:</strong> the server/list address, username and password you add. In the source record they are stored encrypted with the Android Keystore (AES-256-GCM); app backup is turned off. Stream and program-guide addresses in the channel list cache (which, depending on your provider, may contain your username and password) are kept unencrypted in the app's private storage, which other apps cannot access.</li>
-  <li><strong>Usage data:</strong> favorites, watch history, resume positions, settings, calendar notes, program reminders, movies/episodes you download, and caches (images, program guide, movie cache).</li>
+  <li><strong>Sources:</strong> the server/list address, username and password you add. In the source record they are stored encrypted with the Android Keystore (AES-256-GCM); Android's automatic cloud and device-to-device backup carries none of this data (app backup is turned off). Stream and program-guide addresses in the channel list cache (which, depending on your provider, may contain your username and password) are kept unencrypted in the app's private storage, which other apps cannot access.</li>
+  <li><strong>Usage data:</strong> favorites, watch history, resume positions, per-channel and per-movie/series audio and subtitle choices, settings, calendar notes, program reminders, movies/episodes you download, and caches (images, program guide, movie cache).</li>
   <li>All of this is deleted when you uninstall the app or clear its data.</li>
 </ul>
 
 <h2>2. Your own sources</h2>
-<p>Your server address, username and password are sent only to the server you added. Streams are played by connecting directly to that server; it sees your IP address and its own privacy practices apply. If your server uses unencrypted <code>http</code>, the connection is not encrypted and your username and password may travel over the network in the clear. That is your choice; the app warns you in the add-source form when the address is <code>http</code>. The app's own service requests use HTTPS only.</p>
+<p>Your server address, username and password are sent only to the server you added. Streams are played by connecting directly to that server; it sees your IP address and its own privacy practices apply. If your server uses unencrypted <code>http</code>, the connection is not encrypted and your username and password may travel over the network in the clear. That is your choice; the app warns you in the add-source form when the address is <code>http</code>. The app's own service requests use HTTPS only. Catch-up (rewind) requests also go only to your own server, just like live streams.</p>
 
 <h2>3. Data sent to third-party services</h2>
 <p>These services are contacted only when you use the related feature. As with any internet connection, your IP address reaches the service, and the services may keep it in their logs for a short time according to their own privacy policies. These requests do not pass through any server of the developer.</p>
@@ -142,7 +150,7 @@
 <tr><td>CoinGecko</td><td>Gold and bitcoin prices</td><td>Currency</td></tr>
 <tr><td>Radio Browser</td><td>Online radio station list; station play counter</td><td>Country code; app name and version; the ID of the station you play</td></tr>
 <tr><td>Radio stream servers</td><td>Playing the station you choose</td><td>Stream request (the server sees your IP address)</td></tr>
-<tr><td>Cloudflare (speed.cloudflare.com)</td><td>Measuring your internet speed to tune the playback buffer to your device: automatically at launch at most once a week or when the connection type changes, never while a stream is playing; you can also start it from the System screen</td><td>Only a test-data download request; no data about you is sent (your IP address reaches the service)</td></tr>
+<tr><td>Cloudflare (speed.cloudflare.com)</td><td>Measuring your internet speed to tune the playback buffer to your device: automatically at launch at most once a week or when the connection type changes, never while a stream is playing; you can also start it from the System screen; when multi-view opens, the measurement may be repeated if the last one is older than 24 hours</td><td>Only a test-data download request; no data about you is sent (your IP address reaches the service)</td></tr>
 <tr><td>Logo, poster and program-guide addresses listed in your source</td><td>Channel logos, posters, program guide</td><td>Image or guide request (that server sees your IP address)</td></tr>
 </table></div>
 
@@ -184,7 +192,15 @@
   <li><strong>Deletion:</strong> email the install ID shown at the bottom of the Test program screen to the contact address to have your records deleted.</li>
 </ul>
 
-<h2>13. Changes and contact</h2>
+<h2>13. Backup and device-to-device transfer (optional; only when you start it)</h2>
+<p>This feature is part of the versions of the app that include backup; nothing is written or sent unless you start it. Android's own cloud and device-to-device backup carries no app data, and the methods in this section do not replace it.</p>
+<ul>
+<li><strong>Backup file:</strong> if you wish, you can back up your sources (including address, username and password), favorites, channel order, watch history, movie/series progress, settings, audio/subtitle choices and radio favorites into a single file. The file is encrypted with a password you choose (AES-256-GCM; the key is derived with PBKDF2). If you lose the password, the file cannot be opened and the developer cannot recover it.</li>
+<li><strong>Where the file goes:</strong> you choose where to save the file (device, USB drive, Google Drive, etc., through Android's file picker). If you save it to a cloud service, that service's privacy policy applies. No data goes to the developer; the developer runs no server (apart from the closed-test feedback in Section 12).</li>
+<li><strong>Device-to-device transfer:</strong> works only on the local network and only when you start it on both devices. The receiving device shows a single-use code on its screen, and the data is encrypted with a key derived from that code before it is sent. The code never travels over the network and the data never leaves the local network. The devices find each other on the local network with Android network service discovery (NSD). A backup received over the local network is not restored until you confirm it on the receiving device.</li>
+</ul>
+
+<h2>14. Changes and contact</h2>
 <p>This policy may be updated; the current version is published on this page with the date above. Questions: KaMel_YZC, yazicits@gmail.com.</p>
 </section>
 </main>
