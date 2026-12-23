@@ -1,6 +1,6 @@
 #EXTM3U
-# Demo: (c) copyright Blender Foundation | www.blender.org - CC BY 3.0
-#EXTINF:-1 tvg-id="demo.bbb" tvg-name="Big Buck Bunny" group-title="Demo (CC BY - Blender Foundation)",Big Buck Bunny (demo)
-https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
-#EXTINF:-1 tvg-id="demo.sintel" tvg-name="Sintel (fragman)" group-title="Demo (CC BY - Blender Foundation)",Sintel fragmanı (demo)
+# Demo: (c) copyright Blender Foundation | durian.blender.org - CC BY 3.0
+#EXTINF:-1 tvg-id="demo.sintel720" tvg-name="Sintel trailer HD" group-title="Demo (CC BY - Blender Foundation)",Sintel trailer HD (demo)
+https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4
+#EXTINF:-1 tvg-id="demo.sintel480" tvg-name="Sintel trailer SD" group-title="Demo (CC BY - Blender Foundation)",Sintel trailer SD (demo)
 https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4
