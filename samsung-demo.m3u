@@ -1,0 +1,15 @@
+#EXTM3U
+# Alvoo Player - legal test list for Samsung certification. No third-party channels.
+# "Alvoo Test": original test video made for this app. "Sintel": (c) copyright Blender Foundation | durian.blender.org - CC BY 3.0
+#EXTINF:-1 tvg-id="test.hls" group-title="Alvoo Test",HLS stream test
+https://yazicits-prog.github.io/koda-player-docs/tv-demo/hls.m3u8
+#EXTINF:-1 tvg-id="test.ts" group-title="Alvoo Test",TS stream test
+https://yazicits-prog.github.io/koda-player-docs/tv-demo/canli.ts
+#EXTINF:-1 tvg-id="test.mp4" group-title="Alvoo Test",MP4 test (60 s)
+https://yazicits-prog.github.io/koda-player-docs/tv-demo/film.mp4
+#EXTINF:-1 tvg-id="test.tracks" group-title="Alvoo Test",Two audio tracks and subtitles
+https://yazicits-prog.github.io/koda-player-docs/tv-demo/film-iki-ses-altyazi.mkv
+#EXTINF:-1 tvg-id="demo.sintel720" group-title="Sintel (CC BY - Blender Foundation)",Sintel trailer HD
+https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4
+#EXTINF:-1 tvg-id="demo.sintel480" group-title="Sintel (CC BY - Blender Foundation)",Sintel trailer SD
+https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4
