@@ -1,0 +1,143 @@
+/* Alvoo Player — Hisense VIDAA sürümü. Tasarım 1920×1080 içindir; başka boyutta orantılı ölçeklenir. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #050b18; color: #e8f1ff;
+  font-family: "Samsung One", "LG Smart UI", Roboto, "Segoe UI", Arial, sans-serif; font-size: 28px; }
+body { transform-origin: 0 0; }
+body.playing { background: transparent; }
+body.playing #app { display: none; }
+
+#av-player { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 0; display: none; }
+#video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; z-index: 0; display: none; }
+body.playing #video.on, body.playing #av-player.on { display: block; }
+
+#app { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1;
+  background: radial-gradient(ellipse at 80% -10%, #12345a 0%, #071326 45%, #050b18 100%); }
+
+/* Üst çubuk */
+#topbar { height: 110px; display: flex; align-items: center; padding: 0 64px; border-bottom: 2px solid rgba(79,195,247,.25); }
+.brand { display: flex; align-items: center; margin-right: 30px; flex: 0 0 auto; white-space: nowrap; }
+.brand .logo { color: #4fc3f7; font-size: 52px; margin-right: 14px; text-shadow: 0 0 18px #4fc3f7; }
+.brand .word { font-weight: 900; font-size: 34px; letter-spacing: 2px; white-space: nowrap;
+  background: linear-gradient(90deg, #fff, #4fc3f7 60%, #8a7dff); -webkit-background-clip: text; color: transparent; }
+#tabs { display: flex; flex: 1; overflow: hidden; }
+#tabs .tab { padding: 12px 22px; margin-right: 6px; border-radius: 40px; color: #9fb4cf; font-size: 26px;
+  border: 2px solid transparent; white-space: nowrap; }
+#tabs .tab.active { color: #fff; border-color: rgba(79,195,247,.6); }
+#clock { flex: 0 0 auto; margin-left: 16px; font-family: monospace; font-size: 46px; font-weight: bold; color: #fff; text-shadow: 0 0 16px rgba(79,195,247,.7); }
+
+/* Odak (uzaktan kumanda) */
+.f { outline: none; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.f.focus { transform: scale(1.05); box-shadow: 0 0 0 4px #4fc3f7, 0 0 30px rgba(79,195,247,.7); z-index: 2; position: relative; }
+.list .f.focus, .row-item.focus { transform: none; background: rgba(79,195,247,.22); }
+
+#screens { position: absolute; top: 110px; left: 0; width: 1920px; height: 970px; }
+.screen { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.screen.active { display: block; }
+
+/* Ortak parçalar */
+.panel { background: rgba(10, 28, 52, .78); border: 2px solid rgba(79,195,247,.22); border-radius: 22px; }
+.title { font-size: 44px; font-weight: 800; margin-bottom: 24px; }
+.muted { color: #8ea6c4; }
+.gold { color: #ffc857; }
+.btn { display: inline-block; padding: 18px 40px; border-radius: 50px; background: linear-gradient(90deg, #4fc3f7, #8a7dff);
+  color: #04101e; font-weight: 800; margin: 8px 16px 8px 0; }
+.btn.alt { background: rgba(79,195,247,.14); color: #e8f1ff; border: 2px solid rgba(79,195,247,.4); }
+.chip { display: inline-block; padding: 12px 28px; border-radius: 40px; margin: 6px 12px 6px 0; border: 2px solid rgba(79,195,247,.35); color: #cfe3ff; }
+.chip.on { background: rgba(79,195,247,.25); color: #fff; }
+input.field { width: 100%; font-size: 30px; padding: 18px 24px; border-radius: 16px; border: 2px solid rgba(79,195,247,.35);
+  background: rgba(4,16,30,.85); color: #fff; margin: 8px 0 22px; }
+label.lbl { font-size: 24px; color: #8ea6c4; }
+
+/* Giriş */
+#screen-login .panel { width: 1100px; margin: 50px auto; padding: 48px 60px; }
+
+/* Ana sayfa */
+.home-tiles { display: flex; padding: 50px 64px 20px; }
+.tile { width: 330px; height: 230px; margin-right: 36px; border-radius: 26px; padding: 30px; display: flex; flex-direction: column; justify-content: flex-end;
+  background: linear-gradient(135deg, rgba(79,195,247,.28), rgba(138,125,255,.18)); border: 2px solid rgba(79,195,247,.3); }
+.tile .ic { font-size: 70px; margin-bottom: auto; }
+.tile .nm { font-size: 36px; font-weight: 800; }
+.tile .ct { font-size: 24px; color: #9fb4cf; }
+.row-title { padding: 18px 64px 10px; font-size: 32px; font-weight: 700; }
+.row { display: flex; padding: 6px 64px; overflow: hidden; white-space: nowrap; }
+.row-item { flex: 0 0 auto; width: 300px; margin-right: 24px; padding: 18px; border-radius: 18px; background: rgba(10,28,52,.8); border: 2px solid rgba(79,195,247,.18); }
+.row-item .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 10px; }
+.logo-box { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255,255,255,.06); overflow: hidden; }
+.logo-box img { max-width: 100%; max-height: 100%; }
+.logo-box .ini { font-size: 46px; font-weight: 900; color: #4fc3f7; }
+
+/* İki sütunlu liste ekranları */
+.cols { display: flex; height: 100%; padding: 28px 48px; }
+.col-cats { width: 520px; margin-right: 28px; height: 100%; overflow: hidden; }
+.col-main { flex: 1; height: 100%; overflow: hidden; position: relative; }
+.list { height: 100%; overflow: hidden; }
+.list .it { padding: 18px 24px; border-radius: 14px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.list .it .n { width: 90px; color: #8ea6c4; font-family: monospace; }
+.list .it .lg { width: 90px; height: 60px; margin-right: 22px; display: flex; align-items: center; justify-content: center; }
+.list .it .lg img { max-width: 90px; max-height: 60px; }
+.list .it .tx { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.list .it .epg { display: block; font-size: 22px; color: #8ea6c4; overflow: hidden; text-overflow: ellipsis; }
+.list .it .fav { color: #ffc857; margin-left: 12px; }
+.list .it .cnt { color: #8ea6c4; margin-left: 12px; font-size: 22px; }
+
+.grid { display: flex; flex-wrap: wrap; height: 100%; overflow: hidden; align-content: flex-start; padding: 14px; }
+.poster { width: 236px; margin: 0 13px 24px 0; border-radius: 16px; padding: 10px; background: rgba(10,28,52,.8); }
+.poster .img { width: 216px; height: 310px; border-radius: 12px; background: rgba(255,255,255,.06) center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center; font-size: 60px; color: #4fc3f7; }
+.poster .nm { font-size: 22px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.poster .rt { font-size: 20px; color: #ffc857; }
+
+.detail { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 30px; display: none; background: #050b18; border-radius: 22px; z-index: 10; border: 2px solid rgba(79,195,247,.22); }
+.detail.on { display: flex; }
+.detail .cover { width: 380px; height: 560px; border-radius: 18px; background: #0c1b33 center/cover no-repeat; margin-right: 40px; flex: 0 0 auto; }
+.detail .info { flex: 1; overflow: hidden; }
+.detail .plot { font-size: 26px; color: #c6d6ee; line-height: 1.45; max-height: 300px; overflow: hidden; margin: 16px 0 24px; }
+.episodes { max-height: 430px; overflow: hidden; }
+
+/* Oynatıcı */
+#screen-player { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 5; display: none; }
+#screen-player.active { display: block; }
+#osd { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .25s; }
+#osd.on { opacity: 1; }
+.osd-top { padding: 50px 80px 80px; background: linear-gradient(180deg, rgba(0,0,0,.85), transparent); }
+#osd-title { font-size: 52px; font-weight: 800; }
+#osd-sub { font-size: 28px; color: #9fb4cf; margin-top: 8px; }
+.osd-bottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 80px 80px 50px; background: linear-gradient(0deg, rgba(0,0,0,.9), transparent); }
+#osd-epg { font-size: 30px; margin-bottom: 18px; }
+#osd-progress { height: 10px; border-radius: 6px; background: rgba(255,255,255,.2); overflow: hidden; display: none; }
+#osd-bar { height: 100%; width: 0; background: linear-gradient(90deg, #4fc3f7, #8a7dff); }
+#osd-time { font-family: monospace; font-size: 26px; color: #c6d6ee; margin-top: 10px; }
+#osd-hint { font-size: 22px; color: #8ea6c4; margin-top: 12px; }
+#player-msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 34px; padding: 24px 40px; border-radius: 18px;
+  background: rgba(0,0,0,.7); display: none; text-align: center; max-width: 1400px; }
+
+#toast { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 20; padding: 20px 40px; border-radius: 40px;
+  background: rgba(10,28,52,.95); border: 2px solid #4fc3f7; font-size: 28px; display: none; }
+#loading { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 30; display: none; align-items: center; justify-content: center;
+  flex-direction: column; background: rgba(5,11,24,.6); }
+#loading.on { display: flex; }
+.spinner { width: 90px; height: 90px; border-radius: 50%; border: 8px solid rgba(79,195,247,.2); border-top-color: #4fc3f7; animation: spin 1s linear infinite; }
+#loading-text { margin-top: 24px; color: #c6d6ee; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Tizen ekleri: AVPlay düzlemi HTML'nin arkasındadır, oynatırken kök öğe de saydam olmalıdır. */
+html.playing { background: transparent; }
+#dialog { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 40; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.65); }
+#dialog.on { display: flex; }
+#dialog-box { width: 1000px; padding: 54px 60px; text-align: center; background: #0a1c34; }
+.dialog-text { color: #c6d6ee; line-height: 1.4; margin-bottom: 30px; }
+#dialog .btn { min-width: 260px; margin: 8px 12px; }
+.svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.12em; }
+.tile .ic { color: #4fc3f7; }
+.it .svg { margin-right: 16px; color: #4fc3f7; }
+#tabs { padding: 14px 10px; }
+.pass-row { display: flex; align-items: center; margin: 8px 0 22px; }
+.pass-row .field { flex: 1; margin: 0 20px 0 0; }
+.pass-row .chip { margin: 0; font-size: 36px; line-height: 1; }
+#tts { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0.01; }
+*:focus { outline: none; }
+#scroll { position: absolute; width: 6px; border-radius: 3px; background: #4fc3f7; opacity: .7; z-index: 5; display: none; }
+#subs { position: absolute; left: 10%; right: 10%; bottom: 90px; text-align: center; line-height: 1.35; }
+#subs span { padding: 4px 16px; -webkit-box-decoration-break: clone; }
+#dialog-box { max-height: 940px; overflow: hidden; }
+#dialog.column .btn { display: block; margin: 10px 60px; }
