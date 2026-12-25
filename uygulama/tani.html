@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Alvoo Player - TV tanı</title>
+<style>
+body { margin: 0; padding: 24px 40px; background: #050b18; color: #e8f1ff; font: 20px Arial, sans-serif; }
+h1 { font-size: 30px; margin: 0 0 6px; } p { margin: 4px 0 12px; color: #9fb4cf; }
+table { border-collapse: collapse; width: 100%; } td { padding: 4px 12px; border-bottom: 1px solid #1c3556; vertical-align: top; word-break: break-word; }
+td:first-child { width: 34%; color: #9fb4cf; } .ok { color: #7ee2a8; } .no { color: #ff9a8a; }
+#sol, #sag { float: left; width: 49%; margin-right: 1%; } #sag { margin-right: 0; }
+#tus { font-size: 28px; color: #ffc857; } video { width: 240px; height: 135px; background: #000; }
+</style>
+<script src="lib/hls.min.js"></script>
+<script src="lib/mpegts.min.js"></script>
+</head>
+<body>
+<h1>Alvoo Player: TV tanı sayfası</h1>
+<p>Testler kendiliğinden çalışır, yaklaşık 1 dakika sürer. Bitince ekranın fotoğrafını çekin. Sonra kumandadaki tuşlara tek tek basın. Bu sayfa hiçbir bilgi göndermez.</p>
+<div id="sol"><table id="bilgi"></table></div>
+<div id="sag"><table id="test"></table><p>Son tuşlar: <span id="tus">-</span></p><video id="v" muted playsinline></video></div>
+<script>
+(function () {
+  var D = 'https://yazicits-prog.github.io/koda-player-docs/tv-demo/';
+  var m = /[?&]demo=([^&]+)/.exec(location.search); if (m) D = decodeURIComponent(m[1]);
+  var v = document.getElementById('v');
+  function row(id, a, b, cls) {
+    var tr = document.createElement('tr'), x = document.createElement('td'), y = document.createElement('td');
+    x.textContent = a; y.textContent = b; if (cls) y.className = cls;
+    tr.appendChild(x); tr.appendChild(y); document.getElementById(id).appendChild(tr); return y;
+  }
+  function yn(b) { return b ? 'var' : 'yok'; }
+  function info(a, b, c) { row('bilgi', a, b, c); }
+  info('Tarayıcı kimliği', navigator.userAgent);
+  info('Chromium sürümü', (/Chrome\/([\d.]+)/.exec(navigator.userAgent) || [])[1] || '?');
+  info('Pencere / ekran', window.innerWidth + 'x' + window.innerHeight + ' / ' + screen.width + 'x' + screen.height + ' / x' + (window.devicePixelRatio || 1));
+  info('Sayfa adresi', location.protocol);
+  info('Ağ durumu (onLine)', String(navigator.onLine), navigator.onLine ? 'ok' : 'no');
+  var ls = false; try { localStorage.setItem('tani', '1'); ls = localStorage.getItem('tani') === '1'; localStorage.removeItem('tani'); } catch (e) { /* */ }
+  info('Kalıcı depolama', yn(ls), ls ? 'ok' : 'no');
+  info('MSE (hls.js için)', yn(window.MediaSource), window.MediaSource ? 'ok' : 'no');
+  info('Ses izi seçimi (audioTracks)', yn(v.audioTracks));
+  info('Wake Lock', yn(navigator.wakeLock));
+  [['HLS', 'application/vnd.apple.mpegurl'], ['MPEG-TS', 'video/mp2t'], ['MKV', 'video/x-matroska'], ['H.264', 'video/mp4; codecs="avc1.640028"'],
+   ['HEVC', 'video/mp4; codecs="hvc1.1.6.L120.90"'], ['AC-3', 'audio/mp4; codecs="ac-3"'], ['E-AC-3', 'audio/mp4; codecs="ec-3"']].forEach(function (x) {
+    var r = v.canPlayType(x[1]); info(x[0], r || 'desteklemiyor diyor', r ? 'ok' : 'no');
+  });
+
+  function get(name, url) {
+    return function (next) {
+      var y = row('test', name, 'deneniyor…'), x = new XMLHttpRequest(), done = false;
+      function end(ok, s) { if (done) return; done = true; y.textContent = s; y.className = ok ? 'ok' : 'no'; next(); }
+      try { x.open('GET', url, true); x.timeout = 10000; } catch (e) { end(false, 'engellendi'); return; }
+      x.onload = function () { end(x.status === 200, x.status === 200 ? 'çalışıyor' : 'HTTP ' + x.status); };
+      x.onerror = function () { end(false, 'engellendi ya da ulaşılamadı'); }; x.ontimeout = function () { end(false, 'zaman aşımı'); };
+      try { x.send(); } catch (e2) { end(false, 'engellendi'); }
+    };
+  }
+  function clip(name, file, kind) {
+    return function (next) {
+      var y = row('test', name, 'deneniyor…'), lib = null, done = false, t0 = Date.now(), timer, poll;
+      function end(ok, s) {
+        if (done) return; done = true; clearTimeout(timer); clearInterval(poll);
+        y.textContent = s; y.className = ok ? 'ok' : 'no'; v.onerror = null;
+        try { if (lib) lib.destroy(); } catch (e) { /* */ }
+        try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e2) { /* */ }
+        setTimeout(next, 300);
+      }
+      timer = setTimeout(function () { end(false, 'zaman aşımı'); }, 12000);
+      poll = setInterval(function () { if (v.currentTime > 0.5) end(true, 'oynuyor (' + ((Date.now() - t0) / 1000).toFixed(1) + ' sn, ' + v.videoWidth + 'x' + v.videoHeight + ')'); }, 200);
+      try {
+        if (kind === 'hls') {
+          if (!window.Hls || !Hls.isSupported()) return end(false, 'desteklenmiyor');
+          lib = new Hls(); lib.on(Hls.Events.ERROR, function (e, d) { if (d.fatal) end(false, 'hata: ' + d.details); }); lib.loadSource(D + file); lib.attachMedia(v);
+        } else if (kind === 'ts') {
+          if (!window.mpegts || !mpegts.getFeatureList().mseLivePlayback) return end(false, 'desteklenmiyor');
+          lib = mpegts.createPlayer({ type: 'mpegts', isLive: true, url: D + file }); lib.on(mpegts.Events.ERROR, function (a, b) { end(false, 'hata: ' + b); }); lib.attachMediaElement(v); lib.load();
+        } else { v.onerror = function () { end(false, 'açılmadı (kod ' + (v.error ? v.error.code : '?') + ')'); }; v.src = D + file; }
+        var p = v.play(); if (p && p.catch) p.catch(function () { /* onerror bildirir */ });
+      } catch (e) { end(false, 'hata: ' + e.message); }
+    };
+  }
+  var jobs = [
+    get('https istek', D + 'hls.m3u8'),
+    get('http istek (şifresiz sunucu)', D.replace(/^https:/, 'http:') + 'hls.m3u8'),
+    clip('MP4', 'film.mp4'), clip('HLS, TV oynatıcısı', 'hls.m3u8'), clip('HLS, hls.js', 'hls.m3u8', 'hls'),
+    clip('TS, TV oynatıcısı', 'canli.ts'), clip('TS, mpegts.js', 'canli.ts', 'ts'), clip('MKV, TV oynatıcısı', 'film-iki-ses-altyazi.mkv')
+  ];
+  (function run() { var j = jobs.shift(); if (j) j(run); else row('test', 'Sonuç', 'Testler bitti, fotoğraf çekebilirsiniz.', 'ok'); })();
+
+  var keys = [];
+  document.addEventListener('keydown', function (e) { e.preventDefault(); keys.unshift(e.keyCode + (e.key ? ' (' + e.key + ')' : '')); keys = keys.slice(0, 6); document.getElementById('tus').textContent = keys.join('  '); });
+})();
+</script>
+</body>
+</html>
