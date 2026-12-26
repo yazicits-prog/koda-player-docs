@@ -1372,17 +1372,18 @@
     $('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
   setInterval(tick, 10000);
+  // VIDAA: görüntü her pencere oranında ortalanır. TV klavyesi pencereyi kısaltırsa ekran küçültülmez, yazılan kutu görünecek kadar yukarı kaydırılır.
+  var fitBase = null;
   function fit() {
-    var h = window.innerHeight, a = document.activeElement;
-    if (PLATFORM === 'tizen' && window.innerWidth === 1920 && h < 1080 && a && a.tagName === 'INPUT') {
-      // Tizen 10'da TV klavyesi pencereyi kısaltıyor: ekran küçültülmez, yazılan kutu görünecek kadar yukarı kaydırılır.
-      document.body.style.transform = '';
-      var d = Math.max(0, Math.round(a.getBoundingClientRect().bottom + 40 - h));
-      document.body.style.transform = d ? 'translateY(-' + d + 'px)' : '';
-      return;
-    }
-    var s = Math.min(window.innerWidth / 1920, h / 1080);
-    document.body.style.transform = s && Math.abs(s - 1) > 0.01 ? 'scale(' + s + ')' : '';
+    var w = window.innerWidth, h = window.innerHeight, a = document.activeElement;
+    var typing = a && a.tagName === 'INPUT';
+    if (!typing || !fitBase || fitBase.w !== w || h > fitBase.h) fitBase = { w: w, h: h };
+    var s = Math.min(w / 1920, fitBase.h / 1080);
+    if (!s) return;
+    var x = Math.round((w - 1920 * s) / 2), y = Math.round((fitBase.h - 1080 * s) / 2);
+    function put(top) { document.body.style.transform = Math.abs(s - 1) > 0.001 || x || top ? 'translate(' + x + 'px,' + top + 'px) scale(' + s + ')' : ''; }
+    put(y);
+    if (typing && h < fitBase.h) put(y - Math.max(0, Math.round(a.getBoundingClientRect().bottom + 40 * s - h)));
   }
   window.addEventListener('resize', fit);
 
